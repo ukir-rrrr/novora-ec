@@ -1,0 +1,90 @@
+## PROJECT_GUIDE_1.txt
+NOVORA（美容・ヘルスケアECサイト）実装ガイド
+DESIGN.txtの仕様に基づき、Next.js（App Router）+ Tailwind CSSでサイトを実装するための作業手順書です。
+
+---
+
+## STEP 0：前提確認
+- DESIGN.txtを必ず読み込んだ状態で本ガイドを実行すること
+- プロジェクト状態：新規プロジェクト。実装済みファイルなし。generate-placeholders.mjsによるダミー画像は事前生成済みの想定
+- ブランド展開：単一自社ブランド（NOVORA）。ブランド一覧・ブランド切り替え機能は非搭載
+- MVPのため実装しない機能：お気に入りリスト、商品比較リスト、シミュレーター等の大掛かりな独自機能は非搭載。まず購入導線と定期購入を中心に作り切ること
+- 迷ったらDESIGN.txtの該当セクション（デザインサマリー／各ページ要素／画像配置リスト）を参照する
+
+---
+
+## STEP 1：現状確認・作業計画提示
+1. 未実装・404のリンク先の洗い出し
+2. DESIGN.txtのページ構成との対応表作成
+3. 実装優先度順の作業計画提示（下記STEP3の優先度に従う）
+
+---
+
+## STEP 2：ルーティング設計
+DESIGN.txtのページ構成をNext.js App Routerのディレクトリ構成にマッピングする。
+
+```
+app/
+  page.tsx                      … TOP
+  category/[slug]/page.tsx      … カテゴリ一覧（skincare / innercare / hairbody / aroma）
+  products/[id]/page.tsx        … 商品詳細
+  search/page.tsx               … 検索結果
+  cart/page.tsx                 … カート
+  checkout/page.tsx, checkout/complete/page.tsx
+  login/page.tsx, register/page.tsx
+  mypage/page.tsx, mypage/orders/page.tsx, mypage/subscription/page.tsx
+  ranking/page.tsx
+  newarrival/page.tsx
+  about/page.tsx                … ブランドコンセプト（旧・国産へのこだわり等を1ページに集約）
+  subscription/page.tsx         … 定期便案内
+  news/page.tsx, news/[id]/page.tsx
+  guide/page.tsx, guide/faq/page.tsx
+  contact/page.tsx
+  company/page.tsx
+  privacy/page.tsx, terms/page.tsx, legal/page.tsx
+```
+
+TOPページのリンクが上記パスと一致するか確認・修正する。
+
+---
+
+## STEP 3：Partファイル生成（ページ実装）
+1ページずつ実装し、実装ごとにDESIGN.txtとの整合性を確認してから次に進む。
+まとめて複数ページを一気に生成しない。
+
+### 優先度1（購入導線の根幹）
+category → products → cart → checkout/checkout complete
+
+### 優先度2（回遊導線）
+ranking → newarrival → search → subscription（定期便案内・購入時のプラン選択導線）
+
+### 優先度3（コンテンツ・会員機能）
+about（ブランドコンセプト） → news → login/register → mypage（購入履歴・定期便管理。ダミーデータ・ダミー認証で先に表示だけ作ってよい）
+
+### 優先度4（静的・規約ページ）
+guide/faq → contact → company → privacy/terms/legal
+
+各ページ実装時の共通ルール：
+- モックデータはlib/data/配下にまとめ、ハードコードしない（商品データはcategory: "skincare"|"innercare"|"hairbody"|"aroma" で分類）
+- 画像パスは生成済みプレースホルダー（public/images/配下）をそのまま使う。追加が必要な場合はgenerate-placeholders.mjsのIMAGES配列に追記して再実行する
+- コンポーネントはcomponents/配下に切り出し、重複させない（ProductCard, CategoryNav, PriceTag, SubscriptionToggle等）
+- DESIGN.txtで指定した画像アスペクト比（商品=1:1、ヒーロー=16:9）・角丸（6px）・配色（セージグリーン#8A9A82／ベージュ#E8DFD0／オフホワイト#F7F5F0）を厳守する
+- 定期購入オプションは商品詳細ページのカート追加UI内でトグル選択できるようにする（都度購入 / 定期便）
+
+---
+
+## STEP 4：動作確認
+1. リンク遷移が404にならないか
+2. デザイン仕様（角丸・配色・フォント）が反映されているか
+3. レスポンシブ（640px / 1024pxブレークポイント）で崩れがないか
+4. コンソールエラーがないか
+
+問題なければ実装済みページ一覧を報告し、次の優先度グループに進む。
+
+---
+
+## 備考：共通画像リスト生成ルールについて
+DESIGN.txt内の「共通画像リスト生成ルール」（CSV/Flow/Genspark生成等）は
+本番撮影・外部発注用のワークフローであり、実装フェーズでは使用しない。
+generate-placeholders.mjsによるダミー画像で進行し、
+本番画像納品後に該当パスへ上書きする。
