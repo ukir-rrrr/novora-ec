@@ -29,7 +29,7 @@ export default function SubscriptionPage() {
 
         <div className="relative aspect-video w-full overflow-hidden rounded-base bg-accent-1">
           <Image
-            src="/images/common/subscription.jpg"
+            src="/images/common/subscriptionV1.jpg"
             alt="NOVORA 定期便のご案内"
             fill
             priority

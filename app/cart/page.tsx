@@ -56,7 +56,7 @@ export default function CartPage() {
 
         <div className="relative mx-auto mt-10 aspect-square w-48 overflow-hidden rounded-base bg-accent-1/40 sm:w-64">
           <Image
-            src="/images/common/empty-cart.jpg"
+            src="/images/common/empty-cartV1.jpg"
             alt=""
             fill
             sizes="256px"

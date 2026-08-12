@@ -10,15 +10,12 @@ const OUT = path.join(ROOT, "public", "images");
 /** @type {{ file: string; w: number; h: number; label: string; bg: string; fg?: string }[]} */
 const IMAGES = [
   // Common
-  { file: "logo.png", w: 240, h: 60, label: "NOVORA", bg: "#8A9A82", fg: "#F7F5F0" },
-  { file: "icon.png", w: 64, h: 64, label: "N", bg: "#8A9A82", fg: "#F7F5F0" },
-  { file: "common/hero_01.jpg", w: 1600, h: 900, label: "HERO 01", bg: "#8A9A82" },
-  { file: "common/hero_02.jpg", w: 1600, h: 900, label: "HERO 02", bg: "#6F7F68" },
-  { file: "common/hero_03.jpg", w: 1600, h: 900, label: "HERO 03", bg: "#9BA88F" },
-  { file: "common/hero_04.jpg", w: 1600, h: 900, label: "HERO 04", bg: "#B8A990" },
-  { file: "common/about.jpg", w: 1200, h: 800, label: "ABOUT", bg: "#A8B49E" },
-  { file: "common/subscription.jpg", w: 1200, h: 800, label: "SUBSCRIPTION", bg: "#C4B8A5" },
-  { file: "common/empty-cart.jpg", w: 800, h: 800, label: "EMPTY CART", bg: "#E8DFD0", fg: "#3B3630" },
+  // logo.png / icon.png / apple-touch-icon はブランド差し替え済みのため生成しない
+  // HEROは本番寄りビジュアル（hero_01V1.jpg〜）を使用。再生成しない。
+  // aboutV1 / subscriptionV1 は実写差し替え済みのため生成しない
+
+  // empty-cartV1 は実写差し替え済みのため生成しない
+
 
   // Skincare
   { file: "products/skincare/01.jpg", w: 1000, h: 1000, label: "SKINCARE 01", bg: "#B7C4B0" },

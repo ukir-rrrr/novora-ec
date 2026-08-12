@@ -46,16 +46,16 @@ export const shoppingGuideItems: ShoppingGuideItem[] = [
 
 /** TOPヒーロー自動切り替え用画像（16:9 / 1600x900） */
 export const heroImages = [
-  { src: "/images/common/hero_01.jpg", alt: "NOVORA メインビジュアル 1" },
-  { src: "/images/common/hero_02.jpg", alt: "NOVORA メインビジュアル 2" },
-  { src: "/images/common/hero_03.jpg", alt: "NOVORA メインビジュアル 3" },
-  { src: "/images/common/hero_04.jpg", alt: "NOVORA メインビジュアル 4" },
+  { src: "/images/common/hero_01V1.jpg", alt: "NOVORA メインビジュアル 1" },
+  { src: "/images/common/hero_02V1.jpg", alt: "NOVORA メインビジュアル 2" },
+  { src: "/images/common/hero_03V1.jpg", alt: "NOVORA メインビジュアル 3" },
+  { src: "/images/common/hero_04V1.jpg", alt: "NOVORA メインビジュアル 4" },
 ] as const;
 
-/** カテゴリ導線用の代表画像（各カテゴリの1点目） */
+/** カテゴリ導線用バナー（TOP「カテゴリから探す」） */
 export const categoryBannerImages: Record<string, string> = {
-  skincare: "/images/products/skincare/01.jpg",
-  innercare: "/images/products/innercare/01.jpg",
-  hairbody: "/images/products/hairbody/01.jpg",
-  aroma: "/images/products/aroma/01.jpg",
+  skincare: "/images/common/category_skincareV1.jpg",
+  innercare: "/images/common/category_innercareV1.jpg",
+  hairbody: "/images/common/category_hairbodyV1.jpg",
+  aroma: "/images/common/category_aromaV1.jpg",
 };

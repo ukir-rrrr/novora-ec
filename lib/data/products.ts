@@ -6,6 +6,8 @@ export interface Product {
   category: CategorySlug;
   price: number;
   imageUrl: string;
+  /** 商品詳細ギャラリー用（未指定時は同カテゴリ画像で補完） */
+  images?: string[];
   reviewCount: number;
   rating: number;
   description: string;
@@ -24,7 +26,12 @@ export const products: Product[] = [
     name: "モイストローション",
     category: "skincare",
     price: 3200,
-    imageUrl: "/images/products/skincare/01.jpg",
+    imageUrl: "/images/products/skincare/01V1.jpg",
+    images: [
+      "/images/products/skincare/01V1.jpg",
+      "/images/products/skincare/01V1_2.jpg",
+      "/images/products/skincare/01V1_3.jpg",
+    ],
     reviewCount: 128,
     rating: 4.6,
     description: "国産の自然由来成分を配合した、しっとり潤う保湿化粧水。",
@@ -42,7 +49,12 @@ export const products: Product[] = [
     name: "リペアセラム",
     category: "skincare",
     price: 5400,
-    imageUrl: "/images/products/skincare/02.jpg",
+    imageUrl: "/images/products/skincare/02V1.jpg",
+    images: [
+      "/images/products/skincare/02V1.jpg",
+      "/images/products/skincare/02V1_2.jpg",
+      "/images/products/skincare/02V1_3.jpg",
+    ],
     reviewCount: 96,
     rating: 4.7,
     description: "発酵成分がハリと透明感をサポートする美容液。",
@@ -60,7 +72,12 @@ export const products: Product[] = [
     name: "リッチモイストクリーム",
     category: "skincare",
     price: 4800,
-    imageUrl: "/images/products/skincare/03.jpg",
+    imageUrl: "/images/products/skincare/03V1.jpg",
+    images: [
+      "/images/products/skincare/03V1.jpg",
+      "/images/products/skincare/03V1_2.jpg",
+      "/images/products/skincare/03V1_3.jpg",
+    ],
     reviewCount: 74,
     rating: 4.5,
     description: "乾燥が気になる肌をやさしく包み込む濃密クリーム。",
@@ -77,7 +94,12 @@ export const products: Product[] = [
     name: "ジェントルクレンジングバーム",
     category: "skincare",
     price: 3600,
-    imageUrl: "/images/products/skincare/04.jpg",
+    imageUrl: "/images/products/skincare/04V1.jpg",
+    images: [
+      "/images/products/skincare/04V1.jpg",
+      "/images/products/skincare/04V1_2.jpg",
+      "/images/products/skincare/04V1_3.jpg",
+    ],
     reviewCount: 152,
     rating: 4.8,
     description: "メイクや汚れをやさしく落とすオーガニッククレンジングバーム。",
@@ -97,7 +119,12 @@ export const products: Product[] = [
     name: "デイリービューティーサプリ",
     category: "innercare",
     price: 4200,
-    imageUrl: "/images/products/innercare/01.jpg",
+    imageUrl: "/images/products/innercare/01V1.jpg",
+    images: [
+      "/images/products/innercare/01V1.jpg",
+      "/images/products/innercare/01V1_2.jpg",
+      "/images/products/innercare/01V1_3.jpg",
+    ],
     reviewCount: 210,
     rating: 4.4,
     description: "国産素材にこだわった、毎日続けやすい美容サプリメント。",
@@ -114,7 +141,12 @@ export const products: Product[] = [
     name: "グリーンスムージーミックス",
     category: "innercare",
     price: 2800,
-    imageUrl: "/images/products/innercare/02.jpg",
+    imageUrl: "/images/products/innercare/02V1.jpg",
+    images: [
+      "/images/products/innercare/02V1.jpg",
+      "/images/products/innercare/02V1_2.jpg",
+      "/images/products/innercare/02V1_3.jpg",
+    ],
     reviewCount: 88,
     rating: 4.3,
     description: "野菜と発酵成分を組み合わせた置き換えスムージー。",
@@ -131,7 +163,12 @@ export const products: Product[] = [
     name: "コラーゲンチャージドリンク",
     category: "innercare",
     price: 5200,
-    imageUrl: "/images/products/innercare/03.jpg",
+    imageUrl: "/images/products/innercare/03V1.jpg",
+    images: [
+      "/images/products/innercare/03V1.jpg",
+      "/images/products/innercare/03V1_2.jpg",
+      "/images/products/innercare/03V1_3.jpg",
+    ],
     reviewCount: 65,
     rating: 4.6,
     description: "内側からハリを目指す、低分子コラーゲン配合ドリンク。",
@@ -148,7 +185,12 @@ export const products: Product[] = [
     name: "腸活サポート乳酸菌",
     category: "innercare",
     price: 3400,
-    imageUrl: "/images/products/innercare/04.jpg",
+    imageUrl: "/images/products/innercare/04V1.jpg",
+    images: [
+      "/images/products/innercare/04V1.jpg",
+      "/images/products/innercare/04V1_2.jpg",
+      "/images/products/innercare/04V1_3.jpg",
+    ],
     reviewCount: 140,
     rating: 4.5,
     description: "毎日のコンディションを整える乳酸菌配合サプリメント。",
@@ -167,7 +209,12 @@ export const products: Product[] = [
     name: "ボタニカルシャンプー",
     category: "hairbody",
     price: 3000,
-    imageUrl: "/images/products/hairbody/01.jpg",
+    imageUrl: "/images/products/hairbody/01V1.jpg",
+    images: [
+      "/images/products/hairbody/01V1.jpg",
+      "/images/products/hairbody/01V1_2.jpg",
+      "/images/products/hairbody/01V1_3.jpg",
+    ],
     reviewCount: 175,
     rating: 4.5,
     description: "頭皮環境をやさしく整える、植物由来のノンシリコンシャンプー。",
@@ -185,7 +232,12 @@ export const products: Product[] = [
     name: "リペアヘアトリートメント",
     category: "hairbody",
     price: 3800,
-    imageUrl: "/images/products/hairbody/02.jpg",
+    imageUrl: "/images/products/hairbody/02V1.jpg",
+    images: [
+      "/images/products/hairbody/02V1.jpg",
+      "/images/products/hairbody/02V1_2.jpg",
+      "/images/products/hairbody/02V1_3.jpg",
+    ],
     reviewCount: 102,
     rating: 4.6,
     description: "パサつく毛先までうるおいを届ける集中補修トリートメント。",
@@ -203,7 +255,12 @@ export const products: Product[] = [
     name: "モイストボディソープ",
     category: "hairbody",
     price: 2600,
-    imageUrl: "/images/products/hairbody/03.jpg",
+    imageUrl: "/images/products/hairbody/03V1.jpg",
+    images: [
+      "/images/products/hairbody/03V1.jpg",
+      "/images/products/hairbody/03V1_2.jpg",
+      "/images/products/hairbody/03V1_3.jpg",
+    ],
     reviewCount: 91,
     rating: 4.4,
     description: "肌をしっとり洗い上げる、低刺激処方のボディソープ。",
@@ -220,7 +277,12 @@ export const products: Product[] = [
     name: "ボディミルクローション",
     category: "hairbody",
     price: 3200,
-    imageUrl: "/images/products/hairbody/04.jpg",
+    imageUrl: "/images/products/hairbody/04V1.jpg",
+    images: [
+      "/images/products/hairbody/04V1.jpg",
+      "/images/products/hairbody/04V1_2.jpg",
+      "/images/products/hairbody/04V1_3.jpg",
+    ],
     reviewCount: 58,
     rating: 4.3,
     description: "お風呂上がりの肌をなめらかに整えるボディミルク。",
@@ -240,7 +302,12 @@ export const products: Product[] = [
     name: "リラックスアロマオイル",
     category: "aroma",
     price: 2400,
-    imageUrl: "/images/products/aroma/01.jpg",
+    imageUrl: "/images/products/aroma/01V1.jpg",
+    images: [
+      "/images/products/aroma/01V1.jpg",
+      "/images/products/aroma/01V1_2.jpg",
+      "/images/products/aroma/01V1_3.jpg",
+    ],
     reviewCount: 64,
     rating: 4.7,
     description: "一日の終わりに寄り添う、天然精油ブレンドのアロマオイル。",
@@ -257,7 +324,12 @@ export const products: Product[] = [
     name: "ルームフレグランスミスト",
     category: "aroma",
     price: 2900,
-    imageUrl: "/images/products/aroma/02.jpg",
+    imageUrl: "/images/products/aroma/02V1.jpg",
+    images: [
+      "/images/products/aroma/02V1.jpg",
+      "/images/products/aroma/02V1_2.jpg",
+      "/images/products/aroma/02V1_3.jpg",
+    ],
     reviewCount: 47,
     rating: 4.5,
     description: "空間をやさしく満たす、ナチュラルなルームフレグランス。",
@@ -274,7 +346,12 @@ export const products: Product[] = [
     name: "アロマディフューザーオイル",
     category: "aroma",
     price: 3300,
-    imageUrl: "/images/products/aroma/03.jpg",
+    imageUrl: "/images/products/aroma/03V1.jpg",
+    images: [
+      "/images/products/aroma/03V1.jpg",
+      "/images/products/aroma/03V1_2.jpg",
+      "/images/products/aroma/03V1_3.jpg",
+    ],
     reviewCount: 39,
     rating: 4.4,
     description: "ディフューザー専用に調香した、香り立ちの良いオイル。",
@@ -291,7 +368,12 @@ export const products: Product[] = [
     name: "ハンドメイドアロマキャンドル",
     category: "aroma",
     price: 3600,
-    imageUrl: "/images/products/aroma/04.jpg",
+    imageUrl: "/images/products/aroma/04V1.jpg",
+    images: [
+      "/images/products/aroma/04V1.jpg",
+      "/images/products/aroma/04V1_2.jpg",
+      "/images/products/aroma/04V1_3.jpg",
+    ],
     reviewCount: 55,
     rating: 4.8,
     description: "植物由来ワックスを使用した、ゆらぐ灯りのアロマキャンドル。",
@@ -315,11 +397,13 @@ export function getProductById(id: string): Product | undefined {
 
 /**
  * 商品詳細ページのギャラリー用画像一覧を返す。
- * 現状は商品ごとに画像1枚のみのため、自身の画像を先頭に、
- * 同カテゴリ内の他商品の画像をサムネイルとして流用してギャラリー風に見せる。
- * 本番用に商品ごとの複数画像が用意された場合は Product.images 等を追加して差し替える想定。
+ * product.images があればそれを優先。なければ同カテゴリ画像で補完する。
  */
 export function getProductGallery(product: Product): string[] {
+  if (product.images && product.images.length > 0) {
+    return product.images;
+  }
+
   const sameCategoryImages = getProductsByCategory(product.category).map(
     (item) => item.imageUrl
   );

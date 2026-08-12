@@ -23,8 +23,11 @@ export const metadata: Metadata = {
   description:
     "NOVORAは国産・自然由来原料を軸としたスキンケア・インナーケア・ヘア&ボディケア・アロマ&フレグランスを届ける美容・ヘルスケアECサイトです。",
   icons: {
-    icon: "/images/icon.png",
-    apple: "/images/icon.png",
+    icon: [
+      { url: "/favicon.png", sizes: "32x32", type: "image/png" },
+      { url: "/images/icon.png", sizes: "256x256", type: "image/png" },
+    ],
+    apple: [{ url: "/images/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 

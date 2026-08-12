@@ -31,7 +31,7 @@ export default function AboutPage() {
 
         <div className="relative aspect-[3/2] w-full overflow-hidden rounded-base bg-accent-1 sm:aspect-video">
           <Image
-            src="/images/common/about.jpg"
+            src="/images/common/aboutV1.jpg"
             alt="NOVORAのブランドコンセプト"
             fill
             priority

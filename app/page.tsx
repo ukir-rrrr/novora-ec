@@ -115,7 +115,7 @@ export default function HomePage() {
           className="group relative block aspect-[4/5] overflow-hidden rounded-base bg-accent-1 sm:aspect-[3/2] lg:aspect-video"
         >
           <Image
-            src="/images/common/subscription.jpg"
+            src="/images/common/subscriptionV1.jpg"
             alt="NOVORA 定期便"
             fill
             sizes="(max-width: 1152px) 100vw, 1152px"
@@ -143,7 +143,7 @@ export default function HomePage() {
         <div className="grid gap-0 overflow-hidden rounded-base bg-accent-2 lg:grid-cols-2">
           <div className="relative aspect-[3/2] lg:aspect-auto lg:min-h-[320px]">
             <Image
-              src="/images/common/about.jpg"
+              src="/images/common/aboutV1.jpg"
               alt="NOVORAのブランドコンセプト"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

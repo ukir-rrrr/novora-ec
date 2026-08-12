@@ -38,8 +38,8 @@ export default function Header() {
           <Image
             src="/images/logo.png"
             alt="NOVORA"
-            width={120}
-            height={30}
+            width={240}
+            height={60}
             className="h-7 w-auto sm:h-8"
             priority
           />

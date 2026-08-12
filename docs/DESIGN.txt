@@ -142,13 +142,15 @@ scripts/generate-placeholders.mjs を流用してダミー画像を生成し、
 ## 画像配置リスト
 | Overview | File Location | Page | Placement | Type | Overview |
 |---|---|---|---|---|---|
-| ロゴ | public/images/logo.png | 共通 | ヘッダー | PNG | 240x60 |
-| アイコン | public/images/icon.png | 共通 | favicon等 | PNG | 64x64 |
-| ヒーロー1 | public/images/common/hero_01.jpg | TOP | メインビジュアル | JPG | 1600x900 |
-| ヒーロー2 | public/images/common/hero_02.jpg | TOP | サブビジュアル（テキストオーバーレイ） | JPG | 1600x900 |
-| About画像 | public/images/common/about.jpg | About/Concept | コンセプト訴求 | JPG | 1200x800 |
-| 定期便バナー | public/images/common/subscription.jpg | TOP/Subscription | 定期便導線 | JPG | 1200x800 |
-| カート空表示 | public/images/common/empty-cart.jpg | Cart | 空カート時 | JPG | 800x800 |
+| ロゴ | public/images/logo.png | 共通 | ヘッダー | PNG | 480x120 (2x) |
+| アイコン | public/images/icon.png | 共通 | favicon等 | PNG | 256x256 |
+| Apple Touch | public/images/apple-touch-icon.png | 共通 | iOSホーム | PNG | 180x180 |
+| favicon | public/favicon.png | 共通 | ブラウザタブ | PNG | 32x32 |
+| ヒーロー1 | public/images/common/hero_01V1.jpg | TOP | メインビジュアル | JPG | 1600x900 |
+| ヒーロー2 | public/images/common/hero_02V1.jpg | TOP | サブビジュアル（テキストオーバーレイ） | JPG | 1600x900 |
+| About画像 | public/images/common/aboutV1.jpg | About/Concept | コンセプト訴求 | JPG | 1200x800 |
+| 定期便バナー | public/images/common/subscriptionV1.jpg | TOP/Subscription | 定期便導線 | JPG | 1200x800 |
+| カート空表示 | public/images/common/empty-cartV1.jpg | Cart | 空カート時 | JPG | 800x800 |
 | スキンケア商品画像 | public/images/products/skincare/xx.jpg | Category/Product | 商品カード・詳細 | JPG | 1000x1000 |
 | インナーケア商品画像 | public/images/products/innercare/xx.jpg | Category/Product | 商品カード・詳細 | JPG | 1000x1000 |
 | ヘア&ボディ商品画像 | public/images/products/hairbody/xx.jpg | Category/Product | 商品カード・詳細 | JPG | 1000x1000 |
