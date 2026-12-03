@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import FormField, { formInputClass } from "@/components/FormField";
 import { useAuth } from "@/lib/auth-context";
+import SectionHeading from "@/components/SectionHeading";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_PASSWORD_LENGTH = 8;
@@ -56,15 +57,19 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-10 sm:px-6 sm:py-16">
-      <div className="mb-10 flex flex-col gap-3 text-center sm:mb-16">
-        <p className="text-xs tracking-widest text-main">LOGIN</p>
-        <h1 className="text-2xl font-semibold text-text sm:text-3xl">ログイン</h1>
+      <div className="mb-10 sm:mb-16">
+        <SectionHeading
+          as="h1"
+          eyebrow="Login"
+          title="ログイン"
+          align="center"
+        />
       </div>
 
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="flex flex-col gap-5 rounded-base bg-accent-2 p-6 sm:p-8"
+        className="flex flex-col gap-5 rounded-base border border-accent-1 bg-accent-2 p-6 sm:p-8"
       >
         <FormField label="メールアドレス" htmlFor="email" error={errors.email}>
           <input
@@ -94,7 +99,7 @@ export default function LoginPage() {
 
         <button
           type="submit"
-          className="mt-2 w-full rounded-base bg-main px-6 py-3 text-center text-sm font-semibold text-accent-2 transition-colors hover:bg-main-dark"
+          className="mt-2 w-full rounded-base bg-main px-6 py-3 text-center text-sm font-medium tracking-wider text-accent-2 transition-colors hover:bg-main-dark"
         >
           ログイン
         </button>

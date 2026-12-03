@@ -5,13 +5,8 @@
 
 import { getProductById, type Product } from "./products";
 
-/** おすすめ製品（3〜4件）の商品ID */
-const recommendedProductIds = [
-  "skincare-01",
-  "innercare-01",
-  "hairbody-02",
-  "aroma-02",
-];
+/** おすすめ製品（8件）の商品ID */
+const recommendedProductIds = ["jp-46", "jp-130", "jp-50", "jp-57", "jp-44", "jp-34", "jp-3", "jp-36"];
 
 export function getRecommendedProducts(): Product[] {
   return recommendedProductIds
@@ -44,18 +39,38 @@ export const shoppingGuideItems: ShoppingGuideItem[] = [
   },
 ];
 
-/** TOPヒーロー自動切り替え用画像（16:9 / 1600x900） */
-export const heroImages = [
-  { src: "/images/common/hero_01V1.jpg", alt: "NOVORA メインビジュアル 1" },
-  { src: "/images/common/hero_02V1.jpg", alt: "NOVORA メインビジュアル 2" },
-  { src: "/images/common/hero_03V1.jpg", alt: "NOVORA メインビジュアル 3" },
-  { src: "/images/common/hero_04V1.jpg", alt: "NOVORA メインビジュアル 4" },
+/** TOPヒーロー自動切り替えスライド（16:9 / 1600x900。右側に商品、左4割は余白） */
+export const heroSlides = [
+  {
+    src: "/images/common/hero_01V3.jpg",
+    alt: "NOVORA スキンケア メインビジュアル",
+    label: "Skincare",
+    caption: "スキンケア",
+    href: "/category/skincare",
+  },
+  {
+    src: "/images/common/hero_02V3.jpg",
+    alt: "NOVORA 美容機器 メインビジュアル",
+    label: "Beauty Device",
+    caption: "美容機器",
+    href: "/category/device",
+  },
+  {
+    src: "/images/common/hero_03V3.jpg",
+    alt: "NOVORA ヘア&ボディケア メインビジュアル",
+    label: "Hair & Body",
+    caption: "ヘア&ボディケア",
+    href: "/category/hairbody",
+  },
 ] as const;
 
-/** カテゴリ導線用バナー（TOP「カテゴリから探す」） */
-export const categoryBannerImages: Record<string, string> = {
-  skincare: "/images/common/category_skincareV1.jpg",
-  innercare: "/images/common/category_innercareV1.jpg",
-  hairbody: "/images/common/category_hairbodyV1.jpg",
-  aroma: "/images/common/category_aromaV1.jpg",
+/** TOP「サロンの方へ」セクションの文言 */
+export const salonSection = {
+  eyebrow: "For Salon",
+  title: "サロンの方へ",
+  description:
+    "エステ・美容サロンでの美容機器の導入や、業務用コスメの仕様・ご利用条件について、担当者がご相談を承ります。",
+  points: ["業務用美容機器の導入相談", "商品仕様・成分のご確認", "サロン向けのご利用条件のご案内"],
+  primaryCta: { label: "美容機器を見る", href: "/category/device" },
+  secondaryCta: { label: "導入・仕様のご相談", href: "/contact" },
 };

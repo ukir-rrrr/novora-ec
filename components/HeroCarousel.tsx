@@ -4,11 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { brandStatement } from "@/lib/data/about";
-import { heroImages } from "@/lib/data/home";
+import { heroSlides } from "@/lib/data/home";
 
 const INTERVAL_MS = 5000;
 
-/** TOPヒーロー：hero_01〜04を自動でクロスフェード切り替え */
+/**
+ * TOPヒーロー：画像のみクロスフェードで切り替える。
+ * lg以上は画像左4割の余白にコピーを重ね、lg未満は画像(4:3・右寄せ)の下にコピーを置く。
+ */
 export default function HeroCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -22,77 +25,92 @@ export default function HeroCarousel() {
   }, []);
 
   useEffect(() => {
-    if (prefersReducedMotion || heroImages.length <= 1) return;
+    if (prefersReducedMotion || heroSlides.length <= 1) return;
 
     const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % heroImages.length);
+      setActiveIndex((current) => (current + 1) % heroSlides.length);
     }, INTERVAL_MS);
 
     return () => window.clearInterval(timer);
   }, [prefersReducedMotion]);
 
+  const activeSlide = heroSlides[activeIndex];
+
   return (
-    <section className="mb-16 sm:mb-28">
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-base bg-accent-1 sm:aspect-[16/10] lg:aspect-video">
-        {heroImages.map((image, index) => (
-          <Image
-            key={image.src}
-            src={image.src}
-            alt={image.alt}
-            fill
-            priority={index === 0}
-            sizes="(max-width: 1152px) 100vw, 1152px"
-            className={`object-cover transition-opacity duration-700 ease-out ${
-              index === activeIndex ? "z-[1] opacity-100" : "z-0 opacity-0"
-            }`}
-          />
-        ))}
+    <section className="bg-surface">
+      <div className="relative mx-auto max-w-[1440px]">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface lg:aspect-video">
+          {heroSlides.map((slide, index) => (
+            <Image
+              key={slide.src}
+              src={slide.src}
+              alt={slide.alt}
+              fill
+              priority={index === 0}
+              sizes="(max-width: 1440px) 100vw, 1440px"
+              className={`object-cover object-right transition-opacity duration-700 ease-out ${
+                index === activeIndex ? "z-[1] opacity-100" : "z-0 opacity-0"
+              }`}
+            />
+          ))}
 
-        <div className="absolute inset-0 z-[2] flex flex-col justify-end bg-gradient-to-t from-text/60 via-text/20 to-transparent px-4 py-6 sm:px-10 sm:py-12">
-          <p className="mb-2 text-[10px] tracking-widest text-accent-2/90 sm:text-xs">
-            NOVORA
-          </p>
-          <h1 className="max-w-xl whitespace-pre-line text-xl font-semibold leading-snug text-accent-2 sm:text-3xl lg:text-4xl">
-            {brandStatement.catchphrase}
-          </h1>
-          <p className="mt-2 max-w-lg text-xs leading-relaxed text-accent-2/90 sm:mt-3 sm:text-base">
-            {brandStatement.lead}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2 sm:mt-6 sm:gap-3">
-            <Link
-              href="/category/skincare"
-              className="rounded-base bg-main px-4 py-2 text-xs font-semibold text-accent-2 transition-colors hover:bg-main-dark sm:px-5 sm:py-2.5 sm:text-sm"
-            >
-              商品を見る
-            </Link>
-            <Link
-              href="/about"
-              className="rounded-base border border-accent-2 px-4 py-2 text-xs text-accent-2 transition-colors hover:bg-accent-2 hover:text-main sm:px-5 sm:py-2.5 sm:text-sm"
-            >
-              ブランドを知る
-            </Link>
-          </div>
-
+          {/* インジケーター（画像左下） */}
           <div
-            className="mt-4 flex items-center gap-2 sm:mt-6"
+            className="absolute bottom-3 left-4 z-[2] flex items-center gap-2 sm:bottom-5 sm:left-6 lg:left-10"
             role="tablist"
             aria-label="ヒーロー画像の切り替え"
           >
-            {heroImages.map((image, index) => (
+            {heroSlides.map((slide, index) => (
               <button
-                key={image.src}
+                key={slide.src}
                 type="button"
                 role="tab"
                 aria-selected={index === activeIndex}
                 aria-label={`${index + 1}枚目の画像を表示`}
                 onClick={() => setActiveIndex(index)}
-                className={`h-2 rounded-full transition-all ${
-                  index === activeIndex
-                    ? "w-6 bg-accent-2"
-                    : "w-2 bg-accent-2/50 hover:bg-accent-2/80"
+                className={`h-0.5 transition-all ${
+                  index === activeIndex ? "w-8 bg-main" : "w-4 bg-main/40 hover:bg-main/60"
                 }`}
               />
             ))}
+          </div>
+
+          {/* 表示中スライドのカテゴリリンク（右下） */}
+          <Link
+            href={activeSlide.href}
+            className="absolute bottom-3 right-4 z-[2] bg-accent-2/90 px-3 py-1 font-display text-xs tracking-widest text-text transition-colors hover:text-gold sm:bottom-5 sm:right-6 sm:text-sm lg:right-10"
+          >
+            {activeSlide.label} — {activeSlide.caption}を見る{" "}
+            <span aria-hidden="true">&rarr;</span>
+          </Link>
+        </div>
+
+        {/* コピー：lg以上は画像左の余白に重ね、lg未満は画像の下 */}
+        <div className="px-4 py-8 sm:px-6 sm:py-10 lg:pointer-events-none lg:absolute lg:inset-y-0 lg:left-0 lg:z-[3] lg:flex lg:w-[40%] lg:items-center lg:py-0 lg:pl-10 lg:pr-4 xl:pl-16">
+          <div className="lg:pointer-events-auto">
+            <p className="mb-3 font-display text-sm uppercase tracking-[0.25em] text-gold sm:text-base">
+              NOVORA
+            </p>
+            <h1 className="whitespace-pre-line text-2xl font-medium leading-snug tracking-wide text-text sm:text-3xl xl:text-4xl">
+              {brandStatement.catchphrase}
+            </h1>
+            <p className="mt-3 max-w-md text-sm lg:max-w-xs xl:max-w-md leading-relaxed text-text/70 sm:mt-4 sm:text-base">
+              {brandStatement.lead}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
+              <Link
+                href="/newarrival"
+                className="rounded-base bg-main px-5 py-2.5 text-sm font-medium tracking-wider text-accent-2 transition-colors hover:bg-main-dark"
+              >
+                新着アイテムを見る
+              </Link>
+              <Link
+                href="/about"
+                className="rounded-base border border-main px-5 py-2.5 text-sm font-medium tracking-wider text-main transition-colors hover:bg-main hover:text-accent-2"
+              >
+                NOVORAについて
+              </Link>
+            </div>
           </div>
         </div>
       </div>

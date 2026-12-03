@@ -31,16 +31,16 @@ export default function SubscriptionToggle({
             type="button"
             onClick={() => onChange(option.key)}
             aria-pressed={value === option.key}
-            className={`rounded-base border px-3 py-3 text-left transition-colors sm:px-4 sm:py-4 ${
+            className={`rounded-base border px-3 py-3 text-left tracking-wide transition-colors sm:px-4 sm:py-4 ${
               value === option.key
                 ? "border-main bg-main text-accent-2"
                 : "border-accent-1 bg-accent-2 text-text hover:border-main"
             }`}
           >
-            <span className="block text-sm font-semibold">{option.label}</span>
+            <span className="block text-sm font-medium">{option.label}</span>
             <span
               className={`mt-1 block text-xs leading-relaxed ${
-                value === option.key ? "text-accent-2/80" : "text-text/60"
+                value === option.key ? "text-accent-2/80" : "text-text/70"
               }`}
             >
               {option.note}
@@ -49,7 +49,7 @@ export default function SubscriptionToggle({
         ))}
       </div>
       {value === "subscription" && (
-        <p className="mt-2 text-xs text-text/60">
+        <p className="mt-2 text-xs text-text/70">
           ※定期便の価格・お届け周期の詳細は近日公開予定です。現在は都度購入と同額でご案内しています。
         </p>
       )}

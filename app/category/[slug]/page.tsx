@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
 import { categories, getCategoryBySlug } from "@/lib/data/categories";
 import { getProductsByCategory } from "@/lib/data/products";
+import SectionHeading from "@/components/SectionHeading";
 
 export function generateStaticParams() {
   return categories.map((category) => ({ slug: category.slug }));
@@ -36,12 +38,22 @@ export default async function CategoryPage(props: PageProps<"/category/[slug]">)
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
-      <div className="mb-10 flex flex-col gap-3 sm:mb-16">
-        <p className="text-xs tracking-widest text-main">CATEGORY</p>
-        <h1 className="text-2xl font-semibold text-text sm:text-3xl">{category.name}</h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-text/70">
-          {category.description}
-        </p>
+      <div className="mb-10 flex items-center justify-between gap-6 rounded-base bg-surface px-6 py-8 sm:mb-16 sm:px-10 sm:py-10">
+        <SectionHeading
+          as="h1"
+          eyebrow={category.label}
+          title={category.name}
+          description={category.description}
+        />
+        <div className="relative hidden aspect-[4/5] shrink-0 overflow-hidden rounded-base sm:block sm:w-24 lg:w-32">
+          <Image
+            src={category.bannerImage}
+            alt=""
+            fill
+            sizes="128px"
+            className="object-cover"
+          />
+        </div>
       </div>
 
       {products.length > 0 ? (
@@ -51,7 +63,7 @@ export default async function CategoryPage(props: PageProps<"/category/[slug]">)
           ))}
         </div>
       ) : (
-        <p className="text-sm text-text/60">
+        <p className="text-sm text-text/70">
           現在このカテゴリの取り扱い商品はありません。
         </p>
       )}

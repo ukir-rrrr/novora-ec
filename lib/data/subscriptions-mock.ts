@@ -29,7 +29,7 @@ export interface Subscription {
 export const mockSubscriptions: Subscription[] = [
   {
     id: "SUB-0001",
-    productId: "skincare-02",
+    productId: "jp-163",
     cycle: "1ヶ月ごと",
     status: "有効",
     nextDeliveryDate: "2026-09-05",
@@ -37,7 +37,7 @@ export const mockSubscriptions: Subscription[] = [
   },
   {
     id: "SUB-0002",
-    productId: "innercare-01",
+    productId: "jp-4",
     cycle: "2週間ごと",
     status: "休止中",
     nextDeliveryDate: "2026-08-20",

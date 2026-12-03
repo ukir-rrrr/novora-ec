@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import FormField, { formInputClass } from "@/components/FormField";
 import { useAuth } from "@/lib/auth-context";
+import SectionHeading from "@/components/SectionHeading";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_PASSWORD_LENGTH = 8;
@@ -67,15 +68,19 @@ export default function RegisterPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-10 sm:px-6 sm:py-16">
-      <div className="mb-10 flex flex-col gap-3 text-center sm:mb-16">
-        <p className="text-xs tracking-widest text-main">REGISTER</p>
-        <h1 className="text-2xl font-semibold text-text sm:text-3xl">会員登録</h1>
+      <div className="mb-10 sm:mb-16">
+        <SectionHeading
+          as="h1"
+          eyebrow="Register"
+          title="会員登録"
+          align="center"
+        />
       </div>
 
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="flex flex-col gap-5 rounded-base bg-accent-2 p-6 sm:p-8"
+        className="flex flex-col gap-5 rounded-base border border-accent-1 bg-accent-2 p-6 sm:p-8"
       >
         <FormField label="氏名" htmlFor="name" error={errors.name}>
           <input
@@ -135,7 +140,7 @@ export default function RegisterPage() {
 
         <button
           type="submit"
-          className="mt-2 w-full rounded-base bg-main px-6 py-3 text-center text-sm font-semibold text-accent-2 transition-colors hover:bg-main-dark"
+          className="mt-2 w-full rounded-base bg-main px-6 py-3 text-center text-sm font-medium tracking-wider text-accent-2 transition-colors hover:bg-main-dark"
         >
           会員登録する
         </button>

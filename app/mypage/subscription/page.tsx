@@ -12,11 +12,12 @@ import {
   type Subscription,
   type SubscriptionStatus,
 } from "@/lib/data/subscriptions-mock";
+import SectionHeading from "@/components/SectionHeading";
 
 const STATUS_STYLES: Record<SubscriptionStatus, string> = {
   有効: "bg-main text-accent-2",
   休止中: "bg-accent-1 text-text",
-  解約済み: "bg-text/10 text-text/50",
+  解約済み: "bg-text/10 text-text/70",
 };
 
 /**
@@ -82,19 +83,22 @@ export default function MypageSubscriptionPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
-      <div className="mb-10 flex flex-col gap-3 sm:mb-16">
-        <p className="text-xs tracking-widest text-main">SUBSCRIPTION</p>
-        <h1 className="text-2xl font-semibold text-text sm:text-3xl">定期便管理</h1>
+      <div className="mb-10 flex flex-col gap-4 sm:mb-16">
+        <SectionHeading
+          as="h1"
+          eyebrow="Subscription"
+          title="定期便管理"
+        />
         <Link
           href="/mypage"
-          className="text-sm text-text/60 underline-offset-2 transition-colors hover:text-main hover:underline"
+          className="text-sm text-text/70 underline-offset-2 transition-colors hover:text-main hover:underline"
         >
           ← マイページトップへ戻る
         </Link>
       </div>
 
       {subscriptions.length === 0 ? (
-        <p className="text-sm text-text/60">現在ご契約中の定期便はありません。</p>
+        <p className="text-sm text-text/70">現在ご契約中の定期便はありません。</p>
       ) : (
         <div className="flex flex-col gap-6">
           {subscriptions.map((subscription) => {
@@ -103,18 +107,18 @@ export default function MypageSubscriptionPage() {
             return (
               <div
                 key={subscription.id}
-                className="flex flex-col gap-4 rounded-base bg-accent-2 p-6 sm:flex-row sm:items-center"
+                className="flex flex-col gap-4 rounded-base border border-accent-1 bg-accent-2 p-6 sm:flex-row sm:items-center"
               >
                 <Link
                   href={`/products/${product.id}`}
-                  className="relative aspect-square w-20 shrink-0 overflow-hidden rounded-base bg-accent-1/30"
+                  className="relative aspect-square w-20 shrink-0 overflow-hidden rounded-base bg-surface"
                 >
                   <Image
                     src={product.imageUrl}
                     alt={product.name}
                     fill
                     sizes="80px"
-                    className="object-cover"
+                    className="object-contain p-1.5 mix-blend-multiply"
                   />
                 </Link>
 
@@ -127,14 +131,14 @@ export default function MypageSubscriptionPage() {
                       {product.name}
                     </Link>
                     <span
-                      className={`rounded-base px-2 py-0.5 text-xs font-semibold ${STATUS_STYLES[subscription.status]}`}
+                      className={`rounded-base px-2 py-0.5 text-xs font-medium ${STATUS_STYLES[subscription.status]}`}
                     >
                       {subscription.status}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-text/60">お届け周期: {subscription.cycle}</p>
+                  <p className="mt-1 text-xs text-text/70">お届け周期: {subscription.cycle}</p>
                   {subscription.status === "有効" && (
-                    <p className="text-xs text-text/60">
+                    <p className="text-xs text-text/70">
                       次回お届け予定日: {formatDate(subscription.nextDeliveryDate)}
                     </p>
                   )}
@@ -147,14 +151,14 @@ export default function MypageSubscriptionPage() {
                       <button
                         type="button"
                         onClick={() => handlePause(subscription, product.name)}
-                        className="rounded-base border border-accent-1 bg-accent-2 px-4 py-2 text-xs text-text transition-colors hover:border-main hover:text-main"
+                        className="rounded-base border border-accent-1 bg-accent-2 px-4 py-2 text-xs font-medium tracking-wider text-text transition-colors hover:border-main hover:text-main"
                       >
                         休止する
                       </button>
                       <button
                         type="button"
                         onClick={() => handleCancel(subscription, product.name)}
-                        className="rounded-base border border-accent-1 bg-accent-2 px-4 py-2 text-xs text-text transition-colors hover:border-main hover:text-main"
+                        className="rounded-base border border-accent-1 bg-accent-2 px-4 py-2 text-xs font-medium tracking-wider text-text transition-colors hover:border-main hover:text-main"
                       >
                         解約する
                       </button>
@@ -165,21 +169,21 @@ export default function MypageSubscriptionPage() {
                       <button
                         type="button"
                         onClick={() => handleResume(subscription, product.name)}
-                        className="rounded-base bg-main px-4 py-2 text-xs font-semibold text-accent-2 transition-colors hover:bg-main-dark"
+                        className="rounded-base bg-main px-4 py-2 text-xs font-medium tracking-wider text-accent-2 transition-colors hover:bg-main-dark"
                       >
                         再開する
                       </button>
                       <button
                         type="button"
                         onClick={() => handleCancel(subscription, product.name)}
-                        className="rounded-base border border-accent-1 bg-accent-2 px-4 py-2 text-xs text-text transition-colors hover:border-main hover:text-main"
+                        className="rounded-base border border-accent-1 bg-accent-2 px-4 py-2 text-xs font-medium tracking-wider text-text transition-colors hover:border-main hover:text-main"
                       >
                         解約する
                       </button>
                     </>
                   )}
                   {subscription.status === "解約済み" && (
-                    <span className="text-xs text-text/50">解約済みです</span>
+                    <span className="text-xs text-text/70">解約済みです</span>
                   )}
                 </div>
               </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SectionHeading from "@/components/SectionHeading";
 import NewsCard from "@/components/NewsCard";
 import { getAllNews } from "@/lib/data/news";
 
@@ -12,12 +13,13 @@ export default function NewsPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
-      <div className="mb-10 flex flex-col gap-3 sm:mb-16">
-        <p className="text-xs tracking-widest text-main">NEWS</p>
-        <h1 className="text-2xl font-semibold text-text sm:text-3xl">お知らせ</h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-text/70">
-          NOVORAからの新商品・キャンペーン・メンテナンス等の最新情報をお届けします。
-        </p>
+      <div className="mb-10 sm:mb-14">
+        <SectionHeading
+          as="h1"
+          eyebrow="News"
+          title="お知らせ"
+          description="NOVORAからの新商品・キャンペーン・メンテナンス等の最新情報をお届けします。"
+        />
       </div>
 
       {articles.length > 0 ? (
@@ -27,7 +29,7 @@ export default function NewsPage() {
           ))}
         </div>
       ) : (
-        <p className="text-sm text-text/60">現在お知らせはありません。</p>
+        <p className="text-sm text-text/70">現在お知らせはありません。</p>
       )}
     </div>
   );

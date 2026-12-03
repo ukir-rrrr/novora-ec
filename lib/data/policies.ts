@@ -3,6 +3,8 @@
  * 法務確定前のプレースホルダ文章。本番公開前に専門家レビューで差し替えること。
  */
 
+import { operator } from "./company";
+
 export interface PolicySection {
   title: string;
   paragraphs: string[];
@@ -90,10 +92,10 @@ export const termsSections: PolicySection[] = [
 
 /** 特定商取引法に基づく表記（DESIGN.txt準拠） */
 export const legalRows: LegalRow[] = [
-  { label: "販売業者", value: "株式会社NOVORA（仮）" },
-  { label: "運営統括責任者", value: "[PLACEHOLDER]" },
-  { label: "所在地", value: "[PLACEHOLDER]" },
-  { label: "電話番号", value: "[PLACEHOLDER]" },
+  { label: "販売業者", value: operator.name },
+  { label: "運営統括責任者", value: operator.representative },
+  { label: "所在地", value: operator.address },
+  { label: "電話番号", value: "請求があった場合には遅滞なく開示いたします" },
   { label: "メールアドレス", value: "info@novora.example（仮）" },
   { label: "販売価格", value: "各商品ページに税込価格を表示" },
   {

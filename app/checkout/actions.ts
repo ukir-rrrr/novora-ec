@@ -2,7 +2,7 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { getProductById } from "@/lib/data/products";
+import { getProductById, isPriced } from "@/lib/data/products";
 import { prefectures } from "@/lib/data/prefectures";
 import {
   createOrderCompletionToken,
@@ -164,9 +164,9 @@ export async function submitOrder(
 
   for (const item of cartItems) {
     const product = getProductById(item.productId);
-    if (!product) {
+    if (!product || !isPriced(product)) {
       return {
-        error: "カート内に無効な商品が含まれています。カートページからやり直してください。",
+        error: "カート内に購入できない商品が含まれています。カートページからやり直してください。",
       };
     }
     subtotal += product.price * item.quantity;

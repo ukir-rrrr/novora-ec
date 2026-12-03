@@ -23,7 +23,7 @@ export default function FaqList({ items, showPrefix = true }: FaqListProps) {
               <span>
                 {showPrefix ? `Q. ${faq.question}` : faq.question}
               </span>
-              <span className="shrink-0 text-main transition-transform group-open:rotate-45">
+              <span className="shrink-0 text-gold transition-transform group-open:rotate-45">
                 +
               </span>
             </span>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Noto_Serif_JP, Noto_Sans_JP } from "next/font/google";
+import { Noto_Serif_JP, Noto_Sans_JP, Cormorant_Garamond } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { CartProvider } from "@/lib/cart-context";
@@ -18,10 +18,16 @@ const notoSansJP = Noto_Sans_JP({
   weight: ["400", "500", "700"],
 });
 
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
 export const metadata: Metadata = {
-  title: "NOVORA | 自然の力で、わたしをアップデートする。",
+  title: "NOVORA | プロの確かさを、毎日の美しさに。",
   description:
-    "NOVORAは国産・自然由来原料を軸としたスキンケア・インナーケア・ヘア&ボディケア・アロマ&フレグランスを届ける美容・ヘルスケアECサイトです。",
+    "サロン品質のスキンケア・メイクアップ・ヘア&ボディケア・美容機器をセレクトしてお届けするNOVORAのオンラインショップ。",
   icons: {
     icon: [
       { url: "/favicon.png", sizes: "32x32", type: "image/png" },
@@ -41,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ja"
-      className={`${notoSerifJP.variable} ${notoSansJP.variable} h-full antialiased`}
+      className={`${notoSerifJP.variable} ${notoSansJP.variable} ${cormorant.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-accent-2 text-text">
         <AuthProvider>

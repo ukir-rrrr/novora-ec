@@ -24,7 +24,7 @@ export default function QuantitySelector({
         onClick={decrease}
         disabled={value <= min}
         aria-label="数量を減らす"
-        className="flex h-10 w-10 items-center justify-center text-text transition-colors hover:bg-accent-2 disabled:opacity-40"
+        className="flex h-10 w-10 items-center justify-center text-text transition-colors hover:bg-surface disabled:opacity-40"
       >
         −
       </button>
@@ -36,7 +36,7 @@ export default function QuantitySelector({
         onClick={increase}
         disabled={value >= max}
         aria-label="数量を増やす"
-        className="flex h-10 w-10 items-center justify-center text-text transition-colors hover:bg-accent-2 disabled:opacity-40"
+        className="flex h-10 w-10 items-center justify-center text-text transition-colors hover:bg-surface disabled:opacity-40"
       >
         +
       </button>

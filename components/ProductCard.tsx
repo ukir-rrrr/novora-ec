@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Product } from "@/lib/data/products";
+import { productPriceNote, type Product } from "@/lib/data/products";
 import { getCategoryBySlug } from "@/lib/data/categories";
 import PriceTag from "./PriceTag";
 
@@ -8,33 +8,40 @@ interface ProductCardProps {
   product: Product;
 }
 
-/** 商品カード：画像(1:1)・カテゴリタグ・商品名・価格・レビュー件数を表示 */
+/** 商品カード：画像(1:1)・カテゴリ(英字)・商品名・価格・レビュー件数を表示 */
 export default function ProductCard({ product }: ProductCardProps) {
   const category = getCategoryBySlug(product.category);
 
   return (
-    <Link
-      href={`/products/${product.id}`}
-      className="group block overflow-hidden rounded-base bg-accent-2 transition-shadow hover:shadow-md"
-    >
-      <div className="relative aspect-square w-full overflow-hidden rounded-base bg-accent-2">
-        <Image
-          src={product.imageUrl}
-          alt={product.name}
-          fill
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className="object-cover transition-opacity duration-300 group-hover:opacity-90"
-        />
+    <Link href={`/products/${product.id}`} className="group block">
+      <div className="relative aspect-square w-full overflow-hidden rounded-base bg-surface">
+        {product.imageUrl ? (
+          <Image
+            src={product.imageUrl}
+            alt={product.name}
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-contain p-[8%] mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        ) : null}
       </div>
-      <div className="flex flex-col gap-1 px-2 py-3 sm:px-4 sm:py-4">
+      <div className="flex flex-col gap-1 px-1 py-3 sm:py-4">
         {category && (
-          <span className="w-fit rounded-base bg-accent-1 px-2 py-0.5 text-[10px] text-text/80 sm:text-xs">
-            {category.shortName}
+          <span className="font-display text-xs font-medium uppercase tracking-[0.15em] text-gold sm:text-sm">
+            {category.label}
           </span>
         )}
-        <p className="text-xs font-medium leading-snug text-text sm:text-sm">{product.name}</p>
-        <PriceTag price={product.price} className="text-xs sm:text-sm" />
-        <p className="text-[10px] text-text/60 sm:text-xs">レビュー {product.reviewCount}件</p>
+        <p className="line-clamp-2 text-xs font-medium leading-snug text-text sm:text-sm">
+          {product.name}
+        </p>
+        <PriceTag
+          price={product.price}
+          note={productPriceNote(product)}
+          className="text-xs sm:text-sm"
+        />
+        {product.reviewCount > 0 ? (
+          <p className="text-xs text-text/70">レビュー {product.reviewCount}件</p>
+        ) : null}
       </div>
     </Link>
   );

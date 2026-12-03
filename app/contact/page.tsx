@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SectionHeading from "@/components/SectionHeading";
 import { useState, type FormEvent } from "react";
 import FormField, { formInputClass } from "@/components/FormField";
 
@@ -71,29 +72,30 @@ export default function ContactPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-16">
-      <div className="mb-10 flex flex-col gap-3 sm:mb-16">
-        <p className="text-xs tracking-widest text-main">CONTACT</p>
-        <h1 className="text-2xl font-semibold text-text sm:text-3xl">お問い合わせ</h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-text/70">
-          商品・ご注文・定期便などに関するご質問はこちらからお送りください。営業時間内に順次ご返信いたします。
-        </p>
-        <p className="text-xs text-text/50">営業時間：平日10:00〜17:00（土日祝休み）</p>
+      <div className="mb-10 sm:mb-16">
+        <SectionHeading
+          as="h1"
+          eyebrow="Contact"
+          title="お問い合わせ"
+          description="商品・ご注文・定期便などに関するご質問はこちらからお送りください。営業時間内に順次ご返信いたします。"
+        />
+        <p className="mt-3 text-xs text-text/70">営業時間：平日10:00〜17:00（土日祝休み）</p>
       </div>
 
       {submitted ? (
-        <div className="rounded-base border border-accent-1 bg-accent-2 px-6 py-10 text-center">
-          <h2 className="mb-3 text-lg font-semibold text-text">送信内容を受け付けました</h2>
+        <div className="rounded-base bg-surface px-6 py-10 text-center">
+          <h2 className="mb-3 text-lg font-medium tracking-wide text-text">送信内容を受け付けました</h2>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={handleReset}
-              className="rounded-base border border-main px-5 py-2 text-sm text-main transition-colors hover:bg-main hover:text-accent-2"
+              className="rounded-base border border-main px-6 py-3 text-sm font-medium tracking-wider text-main transition-colors hover:bg-main hover:text-accent-2"
             >
               別のお問い合わせを送る
             </button>
             <Link
               href="/"
-              className="rounded-base border border-accent-1 bg-accent-2 px-5 py-2 text-sm text-text transition-colors hover:border-main hover:text-main"
+              className="rounded-base border border-accent-1 px-6 py-3 text-sm font-medium tracking-wider text-text transition-colors hover:border-main hover:text-main"
             >
               トップへ戻る
             </Link>
@@ -103,7 +105,7 @@ export default function ContactPage() {
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="flex flex-col gap-5 rounded-base bg-accent-2 p-6 sm:p-8"
+          className="flex flex-col gap-5 rounded-base border border-accent-1 p-6 sm:p-8"
         >
           <FormField label="お名前" htmlFor="name" error={errors.name}>
             <input
@@ -161,7 +163,7 @@ export default function ContactPage() {
 
           <button
             type="submit"
-            className="mt-2 w-full rounded-base bg-main px-6 py-3 text-center text-sm font-semibold text-accent-2 transition-colors hover:bg-main-dark"
+            className="mt-2 w-full rounded-base bg-main px-6 py-3 text-center text-sm font-medium tracking-wider text-accent-2 transition-colors hover:bg-main-dark"
           >
             送信する
           </button>
@@ -170,7 +172,7 @@ export default function ContactPage() {
             先に
             <Link
               href="/guide/faq"
-              className="mx-1 font-medium text-main underline-offset-2 hover:underline"
+              className="mx-1 font-medium text-main underline-offset-4 hover:text-main-dark hover:underline"
             >
               よくあるご質問
             </Link>

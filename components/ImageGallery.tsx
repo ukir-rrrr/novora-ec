@@ -15,14 +15,14 @@ export default function ImageGallery({ images, alt }: ImageGalleryProps) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative aspect-square w-full overflow-hidden rounded-base bg-accent-2">
+      <div className="relative aspect-square w-full overflow-hidden rounded-base bg-surface">
         {active && (
           <Image
             src={active}
             alt={alt}
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover"
+            className="object-contain p-[8%] mix-blend-multiply"
             priority
           />
         )}
@@ -37,11 +37,17 @@ export default function ImageGallery({ images, alt }: ImageGalleryProps) {
               onClick={() => setActiveIndex(index)}
               aria-label={`画像${index + 1}を表示`}
               aria-current={index === activeIndex}
-              className={`relative aspect-square w-16 shrink-0 overflow-hidden rounded-base border transition-colors sm:w-20 ${
+              className={`relative aspect-square w-16 shrink-0 overflow-hidden rounded-base border bg-surface transition-colors sm:w-20 ${
                 index === activeIndex ? "border-main" : "border-accent-1"
               }`}
             >
-              <Image src={src} alt="" fill sizes="80px" className="object-cover" />
+              <Image
+                src={src}
+                alt=""
+                fill
+                sizes="80px"
+                className="object-contain p-[8%] mix-blend-multiply"
+              />
             </button>
           ))}
         </div>

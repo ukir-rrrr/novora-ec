@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import SectionHeading from "@/components/SectionHeading";
 import { legalRows } from "@/lib/data/policies";
 
 export const metadata: Metadata = {
@@ -10,17 +11,16 @@ export const metadata: Metadata = {
 export default function LegalPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
-      <div className="mb-10 flex flex-col gap-3 sm:mb-16">
-        <p className="text-xs tracking-widest text-main">LEGAL NOTICE</p>
-        <h1 className="text-2xl font-semibold text-text sm:text-3xl">
-          特定商取引法に基づく表記
-        </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-text/70">
-          特定商取引法に基づき、以下のとおり表記します。
-        </p>
+      <div className="mb-10 sm:mb-16">
+        <SectionHeading
+          as="h1"
+          eyebrow="Legal Notice"
+          title="特定商取引法に基づく表記"
+          description="特定商取引法に基づき、以下のとおり表記します。"
+        />
       </div>
 
-      <div className="overflow-hidden rounded-base border border-accent-1 bg-accent-2">
+      <div className="overflow-hidden rounded-base border border-accent-1">
         <dl>
           {legalRows.map((row, index) => (
             <div
@@ -29,7 +29,7 @@ export default function LegalPage() {
                 index !== legalRows.length - 1 ? "border-b border-accent-1" : ""
               }`}
             >
-              <dt className="text-xs font-medium text-text/60 sm:text-sm">{row.label}</dt>
+              <dt className="text-xs font-medium text-text/70 sm:text-sm">{row.label}</dt>
               <dd className="text-sm leading-relaxed text-text">{row.value}</dd>
             </div>
           ))}
@@ -39,7 +39,7 @@ export default function LegalPage() {
       <div className="mt-10">
         <Link
           href="/contact"
-          className="text-sm font-medium text-main underline-offset-2 hover:underline"
+          className="text-sm font-medium text-main underline-offset-4 hover:text-main-dark hover:underline"
         >
           お問い合わせへ →
         </Link>

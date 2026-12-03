@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
+import SectionHeading from "@/components/SectionHeading";
 
 /**
  * マイページトップ。
@@ -37,10 +38,13 @@ export default function MypagePage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
-      <div className="mb-10 flex flex-col gap-3 sm:mb-16">
-        <p className="text-xs tracking-widest text-main">MY PAGE</p>
-        <h1 className="text-2xl font-semibold text-text sm:text-3xl">マイページ</h1>
-        <p className="text-sm text-text/70">ようこそ、{user.name} 様</p>
+      <div className="mb-10 sm:mb-16">
+        <SectionHeading
+          as="h1"
+          eyebrow="My Page"
+          title="マイページ"
+          description={`ようこそ、${user.name} 様`}
+        />
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
@@ -48,8 +52,8 @@ export default function MypagePage() {
           href="/mypage/orders"
           className="flex flex-col gap-2 rounded-base border border-accent-1 bg-accent-2 p-6 transition-colors hover:border-main"
         >
-          <h2 className="text-base font-semibold text-text">購入履歴</h2>
-          <p className="text-sm text-text/60">
+          <h2 className="text-base font-medium text-text">購入履歴</h2>
+          <p className="text-sm text-text/70">
             これまでのご注文内容・お届け状況をご確認いただけます。
           </p>
         </Link>
@@ -58,22 +62,22 @@ export default function MypagePage() {
           href="/mypage/subscription"
           className="flex flex-col gap-2 rounded-base border border-accent-1 bg-accent-2 p-6 transition-colors hover:border-main"
         >
-          <h2 className="text-base font-semibold text-text">定期便管理</h2>
-          <p className="text-sm text-text/60">
+          <h2 className="text-base font-medium text-text">定期便管理</h2>
+          <p className="text-sm text-text/70">
             ご契約中の定期便の確認・お届けサイクルの休止・解約ができます。
           </p>
         </Link>
       </div>
 
-      <div className="mt-10 rounded-base bg-accent-1/40 p-6">
-        <h2 className="text-sm font-semibold text-text">会員情報</h2>
+      <div className="mt-10 rounded-base bg-surface p-6">
+        <h2 className="text-sm font-medium text-text">会員情報</h2>
         <dl className="mt-3 flex flex-col gap-2 text-sm text-text/80">
           <div className="flex justify-between gap-4">
-            <dt className="text-text/60">氏名</dt>
+            <dt className="text-text/70">氏名</dt>
             <dd>{user.name}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="text-text/60">メールアドレス</dt>
+            <dt className="text-text/70">メールアドレス</dt>
             <dd className="truncate">{user.email}</dd>
           </div>
         </dl>
@@ -82,7 +86,7 @@ export default function MypagePage() {
       <button
         type="button"
         onClick={handleLogout}
-        className="mt-8 rounded-base border border-accent-1 bg-accent-2 px-6 py-3 text-sm text-text transition-colors hover:border-main hover:text-main"
+        className="mt-8 rounded-base border border-accent-1 bg-accent-2 px-6 py-3 text-sm font-medium tracking-wider text-text transition-colors hover:border-main hover:text-main"
       >
         ログアウト
       </button>

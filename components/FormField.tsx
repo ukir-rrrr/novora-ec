@@ -23,7 +23,7 @@ export default function FormField({
       </label>
       {children}
       {error && (
-        <p role="alert" className="mt-1 text-xs text-red-600">
+        <p role="alert" className="mt-1 text-xs text-error">
           {error}
         </p>
       )}
@@ -34,6 +34,6 @@ export default function FormField({
 /** login/register共通の入力欄クラス。エラー時は枠を赤くする。 */
 export function formInputClass(error?: string) {
   return `w-full rounded-base border bg-accent-2 px-3 py-2 text-sm text-text outline-none transition-colors focus:border-main ${
-    error ? "border-red-400" : "border-accent-1"
+    error ? "border-error" : "border-accent-1"
   }`;
 }

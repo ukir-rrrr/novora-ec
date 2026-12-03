@@ -26,7 +26,7 @@ export default function StarRating({
                 <path d={STAR_PATH} />
               </svg>
               <span
-                className="absolute inset-0 overflow-hidden text-main"
+                className="absolute inset-0 overflow-hidden text-gold"
                 style={{ width: `${fillRatio * 100}%` }}
               >
                 <svg viewBox="0 0 20 20" className="h-4 w-4 fill-current">

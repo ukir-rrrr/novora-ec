@@ -19,15 +19,15 @@ export default function CategoryNav({
       <ul
         className={
           isScroll
-            ? "flex w-max min-w-full items-center justify-between gap-5 text-sm sm:gap-6"
-            : "flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm"
+            ? "flex w-max min-w-full items-center justify-between gap-6 text-[13px] tracking-[0.1em] sm:gap-8"
+            : "flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-sm tracking-[0.1em]"
         }
       >
         {categories.map((category) => (
           <li key={category.slug} className={isScroll ? "shrink-0" : undefined}>
             <Link
               href={`/category/${category.slug}`}
-              className="whitespace-nowrap text-text transition-colors hover:text-main"
+              className="whitespace-nowrap text-text transition-colors underline-offset-8 hover:text-gold hover:underline"
             >
               {category.shortName}
             </Link>

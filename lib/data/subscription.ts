@@ -54,12 +54,12 @@ export const subscriptionFaqs: SubscriptionFaq[] = [
   {
     question: "定期便はどの商品でも申し込めますか？",
     answer:
-      "各商品の詳細ページにて「定期便」がご案内されている商品でお申し込みいただけます。ご希望の商品ページでご確認ください。",
+      "商品ページからご購入いただけます。定期便のお申し込みは、現在商品ページでは受け付けていません。",
   },
 ];
 
-/** 定期便ページで紹介するピックアップ商品のID一覧（各カテゴリから1点ずつ） */
-const pickupProductIds = ["skincare-02", "innercare-01", "hairbody-01", "aroma-01"];
+/** 定期便ページで紹介するピックアップ商品のID一覧（スキンケア・メイクアップ・ヘア&ボディから1点ずつ） */
+const pickupProductIds = ["jp-44", "jp-34", "jp-3"];
 
 /** 定期便対象のピックアップ商品を返す */
 export function getSubscriptionPickupProducts(): Product[] {

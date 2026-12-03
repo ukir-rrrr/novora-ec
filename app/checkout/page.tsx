@@ -20,6 +20,7 @@ import {
   calculateShippingFeeForPrefecture,
 } from "@/lib/shipping";
 import { submitOrder, type CheckoutActionState } from "./actions";
+import SectionHeading from "@/components/SectionHeading";
 
 interface ResolvedCartItem {
   item: CartItem;
@@ -88,7 +89,11 @@ export default function CheckoutPage() {
   }, [isHydrated, resolvedItems.length, router]);
 
   const subtotal = useMemo(
-    () => resolvedItems.reduce((sum, { item, product }) => sum + product.price * item.quantity, 0),
+    () =>
+      resolvedItems.reduce((sum, { item, product }) => {
+        if (product.price == null) return sum;
+        return sum + product.price * item.quantity;
+      }, 0),
     [resolvedItems]
   );
   const shippingFee = useMemo(
@@ -144,9 +149,12 @@ export default function CheckoutPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
-      <div className="mb-10 flex flex-col gap-3 sm:mb-16">
-        <p className="text-xs tracking-widest text-main">CHECKOUT</p>
-        <h1 className="text-2xl font-semibold text-text sm:text-3xl">ご購入手続き</h1>
+      <div className="mb-10 sm:mb-16">
+        <SectionHeading
+          as="h1"
+          eyebrow="Checkout"
+          title="ご購入手続き"
+        />
       </div>
 
       <form action={formAction} onSubmit={handleSubmit} noValidate>
@@ -156,34 +164,35 @@ export default function CheckoutPage() {
           <div className="flex flex-col gap-10 lg:col-span-2">
             {/* ご注文商品の確認 */}
             <section>
-              <h2 className="mb-4 text-lg font-semibold text-text">ご注文商品</h2>
-              <div className="rounded-base bg-accent-2">
+              <h2 className="mb-4 text-lg font-medium text-text">ご注文商品</h2>
+              <div className="rounded-base">
                 {resolvedItems.map(({ item, product }) => (
                   <div
                     key={`${item.productId}-${item.plan}`}
                     className="flex gap-4 border-b border-accent-1 py-4 first:pt-0 last:border-b-0"
                   >
-                    <div className="relative aspect-square w-16 shrink-0 overflow-hidden rounded-base bg-accent-1/30 sm:w-20">
-                      <Image
-                        src={product.imageUrl}
-                        alt={product.name}
-                        fill
-                        sizes="80px"
-                        className="object-cover"
-                      />
+                    <div className="relative aspect-square w-16 shrink-0 overflow-hidden rounded-base bg-surface sm:w-20">
+                      {product.imageUrl ? (
+                        <Image
+                          src={product.imageUrl}
+                          alt={product.name}
+                          fill
+                          sizes="80px"
+                          className="object-contain p-1.5 mix-blend-multiply"
+                        />
+                      ) : null}
                     </div>
                     <div className="flex flex-1 flex-wrap items-center justify-between gap-2">
                       <div>
                         <p className="text-sm font-medium text-text sm:text-base">
                           {product.name}
                         </p>
-                        <p className="mt-1 text-xs text-text/60">
-                          {item.plan === "subscription" ? "定期便" : "都度購入"} ×{" "}
-                          {item.quantity}
+                        <p className="mt-1 text-xs text-text/70">
+                          数量 {item.quantity}
                         </p>
                       </div>
                       <PriceTag
-                        price={product.price * item.quantity}
+                        price={product.price == null ? null : product.price * item.quantity}
                         className="text-sm sm:text-base"
                       />
                     </div>
@@ -194,7 +203,7 @@ export default function CheckoutPage() {
 
             {/* 配送先情報 */}
             <section>
-              <h2 className="mb-4 text-lg font-semibold text-text">お届け先情報</h2>
+              <h2 className="mb-4 text-lg font-medium text-text">お届け先情報</h2>
               <div className="grid gap-4 rounded-base bg-accent-2 p-4 sm:grid-cols-2 sm:p-6">
                 <Field
                   label="氏名"
@@ -294,8 +303,8 @@ export default function CheckoutPage() {
 
             {/* 決済方法 */}
             <section>
-              <h2 className="mb-1 text-lg font-semibold text-text">お支払い方法</h2>
-              <p className="mb-4 text-xs text-text/60">
+              <h2 className="mb-1 text-lg font-medium text-text">お支払い方法</h2>
+              <p className="mb-4 text-xs text-text/70">
                 クレジットカード・コンビニ決済・銀行振込に対応しています（決済代行：KOMOJU）。
               </p>
               <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="お支払い方法">
@@ -316,10 +325,10 @@ export default function CheckoutPage() {
                       onChange={() => setPaymentMethod(option.key)}
                       className="sr-only"
                     />
-                    <span className="block text-sm font-semibold">{option.label}</span>
+                    <span className="block text-sm font-medium">{option.label}</span>
                     <span
                       className={`mt-1 block text-xs ${
-                        paymentMethod === option.key ? "text-accent-2/80" : "text-text/60"
+                        paymentMethod === option.key ? "text-accent-2/80" : "text-text/70"
                       }`}
                     >
                       {option.note}
@@ -332,8 +341,8 @@ export default function CheckoutPage() {
 
           {/* ご注文内容サマリー・確定ボタン */}
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <div className="flex flex-col gap-4 rounded-base bg-accent-1/40 p-6">
-              <h2 className="text-lg font-semibold text-text">ご注文内容</h2>
+            <div className="flex flex-col gap-4 rounded-base bg-surface p-6">
+              <h2 className="text-lg font-medium text-text">ご注文内容</h2>
 
               <div className="flex items-center justify-between text-sm text-text/80">
                 <span>小計</span>
@@ -343,13 +352,13 @@ export default function CheckoutPage() {
               <div className="flex items-center justify-between text-sm text-text/80">
                 <span>送料</span>
                 {shippingFee === 0 ? (
-                  <span className="text-sm font-semibold text-main">無料</span>
+                  <span className="text-sm font-medium text-main">無料</span>
                 ) : (
                   <PriceTag price={shippingFee} className="text-sm" />
                 )}
               </div>
 
-              <p className="text-xs leading-relaxed text-text/60">
+              <p className="text-xs leading-relaxed text-text/70">
                 {shippingFee === 0
                   ? "送料無料の対象です。"
                   : `${FREE_SHIPPING_THRESHOLD.toLocaleString()}円（税込）以上のご注文で送料無料になります。`}
@@ -357,25 +366,25 @@ export default function CheckoutPage() {
                 送料は配送先の都道府県により異なります（本州:600円／四国・九州・北海道・沖縄:1,000円、税込）。都道府県を選択すると自動で反映されます。
               </p>
 
-              <div className="flex items-center justify-between border-t border-accent-1 pt-4 text-base font-semibold text-text">
+              <div className="flex items-center justify-between border-t border-accent-1 pt-4 text-base font-medium text-text">
                 <span>合計（税込）</span>
                 <PriceTag price={total} className="text-lg" />
               </div>
 
               {actionState.error && (
-                <p role="alert" className="rounded-base bg-red-50 px-3 py-2 text-xs text-red-700">
+                <p role="alert" className="rounded-base bg-error/10 px-3 py-2 text-xs text-error">
                   {actionState.error}
                 </p>
               )}
 
               <button
                 type="submit"
-                className="mt-2 w-full rounded-base bg-main px-6 py-3 text-center text-sm font-semibold text-accent-2 transition-colors hover:bg-main-dark"
+                className="mt-2 w-full rounded-base bg-main px-6 py-3 text-center text-sm font-medium tracking-wider text-accent-2 transition-colors hover:bg-main-dark"
               >
                 注文を確定する
               </button>
 
-              <p className="text-xs leading-relaxed text-text/50">
+              <p className="text-xs leading-relaxed text-text/70">
                 「注文を確定する」を押すと、
                 <Link href="/legal" className="underline-offset-2 hover:text-main hover:underline">
                   特定商取引法に基づく表記
@@ -385,7 +394,7 @@ export default function CheckoutPage() {
 
               <Link
                 href="/cart"
-                className="text-center text-xs text-text/60 underline-offset-2 transition-colors hover:text-main hover:underline"
+                className="text-center text-xs text-text/70 underline-offset-2 transition-colors hover:text-main hover:underline"
               >
                 カートに戻る
               </Link>
@@ -399,7 +408,7 @@ export default function CheckoutPage() {
 
 function inputClass(error?: string) {
   return `w-full rounded-base border bg-accent-2 px-3 py-2 text-sm text-text outline-none transition-colors focus:border-main ${
-    error ? "border-red-400" : "border-accent-1"
+    error ? "border-error" : "border-accent-1"
   }`;
 }
 
@@ -418,7 +427,7 @@ function Field({ label, htmlFor, error, className = "", children }: FieldProps) 
         {label}
       </label>
       {children}
-      {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
+      {error && <p className="mt-1 text-xs text-error">{error}</p>}
     </div>
   );
 }

@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
+import SectionHeading from "@/components/SectionHeading";
 import { categories } from "@/lib/data/categories";
 import { subscriptionBenefits, subscriptionFaqs, getSubscriptionPickupProducts } from "@/lib/data/subscription";
 
 export const metadata: Metadata = {
   title: "定期便 | NOVORA",
   description:
-    "NOVORAの定期便・定期お届けサービスのご案内。いつもの化粧品やサプリメントを、お得な特典とともにお好きなペースでお届けします。",
+    "NOVORAの定期便・定期お届けサービスのご案内。サロン品質のスキンケア・メイク・ヘア&ボディケアを、お好きなペースでお届けします。",
 };
 
 export default function SubscriptionPage() {
@@ -16,24 +17,24 @@ export default function SubscriptionPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
-      {/* ヒーロー */}
+      {/* ヒーロー（文字は画像の外に置く） */}
       <section className="mb-20 sm:mb-28">
-        <div className="mb-8 flex flex-col gap-3">
-          <p className="text-xs tracking-widest text-main">SUBSCRIPTION</p>
-          <h1 className="text-2xl font-semibold text-text sm:text-3xl">定期便・定期お届けサービス</h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-text/70">
-            いつも使うスキンケアやサプリメントを、切らすことなく自動でお届け。
-            続けやすさを大切にしたNOVORAの定期便で、日々のケアをもっと楽にしませんか。
-          </p>
+        <div className="mb-10">
+          <SectionHeading
+            as="h1"
+            eyebrow="Subscription"
+            title="定期便・定期お届けサービス"
+            description="いつも使うアイテムを、切らすことなく決まったペースでお届け。毎日のケアを続けやすくするNOVORAの定期便です。"
+          />
         </div>
 
-        <div className="relative aspect-video w-full overflow-hidden rounded-base bg-accent-1">
+        <div className="relative aspect-[3/2] w-full overflow-hidden rounded-base bg-surface">
           <Image
-            src="/images/common/subscriptionV1.jpg"
+            src="/images/common/subscriptionV3.jpg"
             alt="NOVORA 定期便のご案内"
             fill
             priority
-            sizes="100vw"
+            sizes="(min-width: 1152px) 1152px, 100vw"
             className="object-cover"
           />
         </div>
@@ -41,16 +42,18 @@ export default function SubscriptionPage() {
 
       {/* メリット */}
       <section className="mb-20 sm:mb-28">
-        <h2 className="mb-8 text-xl font-semibold text-text sm:mb-10 sm:text-2xl">
-          定期便のメリット
-        </h2>
+        <div className="mb-8 sm:mb-10">
+          <SectionHeading eyebrow="Benefits" title="定期便のメリット" />
+        </div>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           {subscriptionBenefits.map((benefit) => (
             <div
               key={benefit.title}
-              className="rounded-base bg-accent-2 px-6 py-6 shadow-sm"
+              className="rounded-base border border-accent-1 bg-surface px-6 py-6"
             >
-              <h3 className="mb-2 text-base font-semibold text-main">{benefit.title}</h3>
+              <h3 className="mb-2 text-base font-medium tracking-wide text-text">
+                {benefit.title}
+              </h3>
               <p className="text-sm leading-relaxed text-text/80">{benefit.description}</p>
             </div>
           ))}
@@ -59,9 +62,9 @@ export default function SubscriptionPage() {
 
       {/* 休止・解約の案内 */}
       <section className="mb-20 sm:mb-28">
-        <div className="flex flex-col items-start gap-4 rounded-base border border-accent-1 bg-accent-2 px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col items-start gap-4 rounded-base border border-accent-1 px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="mb-2 text-base font-semibold text-text">
+            <h2 className="mb-2 text-base font-medium tracking-wide text-text">
               休止・解約はマイページから
             </h2>
             <p className="text-sm leading-relaxed text-text/70">
@@ -70,7 +73,7 @@ export default function SubscriptionPage() {
           </div>
           <Link
             href="/mypage"
-            className="shrink-0 rounded-base border border-main px-5 py-2 text-sm text-main transition-colors hover:bg-main hover:text-accent-2"
+            className="shrink-0 rounded-base border border-main px-6 py-3 text-sm font-medium tracking-wider text-main transition-colors hover:bg-main hover:text-accent-2"
           >
             マイページへ
           </Link>
@@ -79,11 +82,12 @@ export default function SubscriptionPage() {
 
       {/* ピックアップ商品 */}
       <section className="mb-20 sm:mb-28">
-        <div className="mb-8 flex flex-col gap-3 sm:mb-10">
-          <h2 className="text-xl font-semibold text-text sm:text-2xl">定期便対象商品</h2>
-          <p className="max-w-2xl text-sm leading-relaxed text-text/70">
-            定期便でのお申し込みがおすすめのアイテムをピックアップしました。商品ページで定期便のお申し込みが可能です。
-          </p>
+        <div className="mb-8 sm:mb-10">
+          <SectionHeading
+            eyebrow="Pickup"
+            title="定期便でおすすめのアイテム"
+            description="スキンケア・メイクアップ・ヘア&ボディケアから、続けて使いたいアイテムをピックアップしました。"
+          />
         </div>
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
           {pickupProducts.map((product) => (
@@ -94,19 +98,19 @@ export default function SubscriptionPage() {
 
       {/* FAQ */}
       <section className="mb-20 sm:mb-28">
-        <h2 className="mb-8 text-xl font-semibold text-text sm:mb-10 sm:text-2xl">
-          定期便に関するよくあるご質問
-        </h2>
+        <div className="mb-8 sm:mb-10">
+          <SectionHeading eyebrow="FAQ" title="定期便に関するよくあるご質問" />
+        </div>
         <div className="flex flex-col gap-3">
           {subscriptionFaqs.map((faq) => (
             <details
               key={faq.question}
-              className="group rounded-base border border-accent-1 bg-accent-2 px-5 py-4"
+              className="group rounded-base border border-accent-1 px-5 py-4"
             >
               <summary className="cursor-pointer list-none text-sm font-medium text-text marker:content-none">
                 <span className="flex items-start justify-between gap-4">
                   <span>Q. {faq.question}</span>
-                  <span className="shrink-0 text-main transition-transform group-open:rotate-45">
+                  <span className="shrink-0 text-gold transition-transform group-open:rotate-45">
                     +
                   </span>
                 </span>
@@ -119,19 +123,19 @@ export default function SubscriptionPage() {
 
       {/* CTA */}
       <section>
-        <div className="rounded-base bg-main px-6 py-10 text-center text-accent-2 sm:py-14">
-          <h2 className="mb-3 text-lg font-semibold sm:text-xl">
-            お気に入りのアイテムを、定期便で
-          </h2>
-          <p className="mx-auto mb-8 max-w-xl text-sm leading-relaxed text-accent-2/90">
-            気になる商品の詳細ページから、都度購入・定期便をお選びいただけます。まずはカテゴリから商品を探してみましょう。
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
+        <div className="rounded-base bg-surface px-6 py-12 text-center sm:py-16">
+          <SectionHeading
+            align="center"
+            eyebrow="Shop"
+            title="お気に入りのアイテムを、定期便で"
+            description="気になる商品の詳細ページからご購入いただけます。まずはカテゴリから探してみましょう。"
+          />
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             {categories.map((category) => (
               <Link
                 key={category.slug}
                 href={`/category/${category.slug}`}
-                className="rounded-base border border-accent-2 px-4 py-2 text-sm transition-colors hover:bg-accent-2 hover:text-main"
+                className="rounded-base border border-main px-6 py-3 text-sm font-medium tracking-wider text-main transition-colors hover:bg-main hover:text-accent-2"
               >
                 {category.name}
               </Link>

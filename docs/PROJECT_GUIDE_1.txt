@@ -33,7 +33,6 @@ app/
   checkout/page.tsx, checkout/complete/page.tsx
   login/page.tsx, register/page.tsx
   mypage/page.tsx, mypage/orders/page.tsx, mypage/subscription/page.tsx
-  ranking/page.tsx
   newarrival/page.tsx
   about/page.tsx                … ブランドコンセプト（旧・国産へのこだわり等を1ページに集約）
   subscription/page.tsx         … 定期便案内
@@ -56,7 +55,8 @@ TOPページのリンクが上記パスと一致するか確認・修正する�
 category → products → cart → checkout/checkout complete
 
 ### 優先度2（回遊導線）
-ranking → newarrival → search → subscription（定期便案内・購入時のプラン選択導線）
+newarrival → search → subscription（定期便案内・購入時のプラン選択導線）
+※売上ランキング（ranking）はオープン直後で実績がないため非搭載（2026-12、DESIGN.txt参照）
 
 ### 優先度3（コンテンツ・会員機能）
 about（ブランドコンセプト） → news → login/register → mypage（購入履歴・定期便管理。ダミーデータ・ダミー認証で先に表示だけ作ってよい）
